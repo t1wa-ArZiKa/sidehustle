@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem SCM Yayasan MBG Pekanbaru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A',
+                        secondary: '#3B82F6',
+                        accent: '#F97316',
+                        highlight: '#10B981',
+                        warning: '#FBBF24',
+                        light: '#F3F4F6',
+                        dark: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <nav class="bg-primary text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-2">&#127857;</span>
+                    <span class="font-bold text-xl tracking-wider">YAYASAN MBG RIAU</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#segmen" class="hover:bg-secondary px-3 py-2 rounded-md text-sm font-medium">Segmen Utama</a>
+                        <a href="#aliran" class="hover:bg-secondary px-3 py-2 rounded-md text-sm font-medium">3 Aliran SCM</a>
+                        <a href="#strategi" class="hover:bg-secondary px-3 py-2 rounded-md text-sm font-medium">Strategi Distribusi</a>
+                        <a href="#rekomendasi" class="bg-accent hover:bg-orange-600 px-3 py-2 rounded-md text-sm font-medium font-bold">Rekomendasi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-r from-primary to-secondary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Arsitektur Supply Chain Management (SCM)</h1>
+            <p class="text-xl md:text-2xl font-light text-blue-100 max-w-3xl mx-auto">Optimalisasi Distribusi Pangan Bergizi Gratis dari Pemasok hingga Satuan Pelayanan Pemenuhan Gizi (SPPG) di Kota Pekanbaru dan Provinsi Riau.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <section id="pengantar" class="bg-white rounded-2xl shadow-md p-8 border-l-8 border-accent">
+            <h2 class="text-3xl font-bold text-dark mb-4">Pengantar SCM Yayasan MBG</h2>
+            <p class="text-lg leading-relaxed text-gray-600 mb-6">
+                Sistem SCM untuk Yayasan Makan Bergizi Gratis (MBG) dirancang tidak hanya untuk memindahkan barang, tetapi untuk menjamin <strong>kualitas, kuantitas, dan ketepatan waktu</strong> bahan baku makanan sampai ke Dapur/SPPG. Dengan ekspansi cakupan di dalam dan luar Kota Pekanbaru, sistem ini menuntut koordinasi tingkat tinggi agar setiap porsi yang dimasak di SPPG memenuhi standar gizi tanpa adanya pemborosan anggaran atau kerusakan bahan (spoilage).
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+                <div class="bg-light p-6 rounded-xl border border-gray-200 text-center hover:shadow-lg transition">
+                    <div class="text-4xl mb-3">&#128200;</div>
+                    <h3 class="font-bold text-lg text-primary mb-2">Efisiensi</h3>
+                    <p class="text-sm text-gray-500">Menekan biaya logistik & meminimalkan sisa bahan (zero waste).</p>
+                </div>
+                <div class="bg-light p-6 rounded-xl border border-gray-200 text-center hover:shadow-lg transition">
+                    <div class="text-4xl mb-3">&#127822;</div>
+                    <h3 class="font-bold text-lg text-highlight mb-2">Kualitas (Nutrisi)</h3>
+                    <p class="text-sm text-gray-500">Menjaga kesegaran protein dan sayuran dari petani ke SPPG.</p>
+                </div>
+                <div class="bg-light p-6 rounded-xl border border-gray-200 text-center hover:shadow-lg transition">
+                    <div class="text-4xl mb-3">&#128269;</div>
+                    <h3 class="font-bold text-lg text-secondary mb-2">Transparansi</h3>
+                    <p class="text-sm text-gray-500">Pelacakan stok dan dana yang dapat diaudit secara *real-time*.</p>
+                </div>
+                <div class="bg-light p-6 rounded-xl border border-gray-200 text-center hover:shadow-lg transition">
+                    <div class="text-4xl mb-3">&#9201;</div>
+                    <h3 class="font-bold text-lg text-accent mb-2">Responsivitas</h3>
+                    <p class="text-sm text-gray-500">Fleksibilitas terhadap perubahan jumlah target sasaran harian.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="segmen">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-dark mb-4">3 Segmen Utama Rantai Pasok</h2>
+                <p class="text-lg text-gray-600">Arsitektur SCM Yayasan MBG berakhir tepat di pintu Dapur/SPPG. Proses pengolahan makanan hingga distribusi ke sekolah/penerima berada di luar cakupan SCM logistik bahan baku ini.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0 md:space-x-4">
+                <div class="w-full md:w-1/3 bg-white p-6 rounded-2xl shadow-md border-t-4 border-primary relative">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-md">1</div>
+                    <h3 class="text-xl font-bold text-center mt-4 mb-2">Hulu (Upstream)</h3>
+                    <p class="text-sm text-center text-gray-500 font-semibold mb-4">Pemasok & Vendor</p>
+                    <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                        <li>Petani lokal Riau (Sayur, Buah).</li>
+                        <li>Peternak/RPA (Ayam, Telur, Daging).</li>
+                        <li>Distributor Besar (Beras, Minyak, Susu).</li>
+                        <li>Vendor Peralatan Dapur (Panci, Kompor).</li>
+                    </ul>
+                </div>
+
+                <div class="hidden md:flex text-4xl text-gray-400 font-bold">&#10142;</div>
+                <div class="md:hidden flex text-4xl text-gray-400 font-bold transform rotate-90">&#10142;</div>
+
+                <div class="w-full md:w-1/3 bg-white p-6 rounded-2xl shadow-md border-t-4 border-secondary relative">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-md">2</div>
+                    <h3 class="text-xl font-bold text-center mt-4 mb-2">Internal (Midstream)</h3>
+                    <p class="text-sm text-center text-gray-500 font-semibold mb-4">Manajemen Yayasan & Gudang</p>
+                    <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                        <li>Gudang Terpusat (Pool) Pekanbaru.</li>
+                        <li>Quality Control (QC) Bahan.</li>
+                        <li>Manajemen Persediaan (Inventory).</li>
+                        <li>Pusat Konsolidasi Data & Keuangan.</li>
+                    </ul>
+                </div>
+
+                <div class="hidden md:flex text-4xl text-gray-400 font-bold">&#10142;</div>
+                <div class="md:hidden flex text-4xl text-gray-400 font-bold transform rotate-90">&#10142;</div>
+
+                <div class="w-full md:w-1/3 bg-white p-6 rounded-2xl shadow-md border-t-4 border-highlight relative">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-highlight text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-md">3</div>
+                    <h3 class="text-xl font-bold text-center mt-4 mb-2">Hilir (Downstream)</h3>
+                    <p class="text-sm text-center text-gray-500 font-semibold mb-4">Dapur / SPPG</p>
+                    <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                        <li>Penerimaan bahan baku sesuai PO harian.</li>
+                        <li>Pengecekan kualitas akhir sebelum masak.</li>
+                        <li>Penyimpanan sementara (Kulkas/Chiller).</li>
+                        <li>Laporan penggunaan bahan baku.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-gray-200">
+
+        <section id="aliran" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-dark mb-4">Koordinasi 3 Aliran SCM</h2>
+                <p class="text-lg text-gray-600 mb-6">SCM yang sukses di Yayasan MBG tidak hanya sekadar mengantar beras. SCM harus mengelola tiga aliran secara simultan. Jika salah satu aliran terhambat, seluruh operasional SPPG akan terancam.</p>
+                
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-primary">
+                        <h4 class="font-bold text-primary text-lg flex items-center"><span class="mr-2">&#128666;</span> 1. Aliran Produk (Fisik)</h4>
+                        <p class="text-sm text-gray-600 mt-1">Pergerakan fisik bahan pangan (beras, sayur, daging, peralatan) dari Pemasok mengalir ke Gudang Yayasan (atau langsung), lalu berakhir di Dapur SPPG. Arahnya dominan dari Hulu ke Hilir.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-secondary">
+                        <h4 class="font-bold text-secondary text-lg flex items-center"><span class="mr-2">&#128187;</span> 2. Aliran Informasi</h4>
+                        <p class="text-sm text-gray-600 mt-1">Mengalir dua arah. Dari Hilir (SPPG) mengirimkan data kebutuhan porsi, sisa stok, dan keluhan kualitas. Dari Hulu/Yayasan mengirimkan jadwal pengiriman, status PO, dan sertifikasi gizi.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-highlight">
+                        <h4 class="font-bold text-highlight text-lg flex items-center"><span class="mr-2">&#128176;</span> 3. Aliran Finansial</h4>
+                        <p class="text-sm text-gray-600 mt-1">Mengalir dari Yayasan/Donatur/Pemerintah menuju ke Pemasok dan Vendor logistik. Termasuk pembayaran invoice, laporan pertanggungjawaban dana, dan asuransi. Arah dominan dari Hilir ke Hulu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <h3 class="text-center font-bold text-gray-700 mb-4">Keseimbangan Kapasitas Aliran SCM</h3>
+                <div class="chart-container">
+                    <canvas id="flowChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategi" class="bg-dark text-white rounded-2xl shadow-xl p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">Strategi Distribusi: Gudang Terpusat vs Direct Drop</h2>
+                <p class="text-gray-300 max-w-3xl mx-auto">Yayasan berencana membangun Gudang/Pool di Pekanbaru. Untuk efisiensi operasional SPPG yang tersebar di Riau, sistem hibrida (gabungan) adalah solusi paling relevan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="chart-container bg-gray-800 rounded-xl p-4">
+                        <canvas id="strategyRadarChart"></canvas>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4 text-center">Skor 1-10: Lebih tinggi menunjukkan performa lebih baik pada metrik tersebut.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <h4 class="text-xl font-bold text-accent mb-3 flex items-center"><span class="mr-2">&#128230;</span> Skenario 1: Via Gudang/Pool</h4>
+                        <p class="text-sm text-gray-300 mb-3"><strong>Barang Kering & Tahan Lama:</strong> Beras, Minyak Goreng, Bumbu Kering, Susu UHT, Peralatan Masak.</p>
+                        <ul class="text-sm text-gray-400 list-disc pl-5 space-y-1">
+                            <li><strong>Kelebihan:</strong> Yayasan dapat membeli grosir besar (harga murah), QC sangat ketat, cadangan stok aman (buffer stock).</li>
+                            <li><strong>Proses:</strong> Pemasok &#10142; Gudang Yayasan (Pekanbaru) &#10142; SPPG di Riau.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <h4 class="text-xl font-bold text-highlight mb-3 flex items-center"><span class="mr-2">&#128666;</span> Skenario 2: Direct Drop (Dropship)</h4>
+                        <p class="text-sm text-gray-300 mb-3"><strong>Barang Segar (Perishables):</strong> Sayur, Buah, Daging Segar, Ayam, Telur.</p>
+                        <ul class="text-sm text-gray-400 list-disc pl-5 space-y-1">
+                            <li><strong>Kelebihan:</strong> Menjaga kualitas dan nutrisi (freshness), menekan biaya pendingin di Gudang Yayasan, hemat biaya bongkar muat ganda.</li>
+                            <li><strong>Proses:</strong> Yayasan terbitkan PO &#10142; Pemasok Lokal memotong/panen &#10142; Kirim langsung ke SPPG terdekat &#10142; SPPG lapor ke Yayasan penerimaan barang.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="bg-white p-6 rounded-2xl shadow-lg order-2 lg:order-1">
+                <h3 class="font-bold text-gray-700 mb-4 text-center">Proyeksi Kebutuhan Tonase Logistik (Simulasi Bulanan)</h3>
+                <div class="chart-container">
+                    <canvas id="tonnageChart"></canvas>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="text-3xl font-bold text-dark mb-4">Proses Operasional SCM Lengkap</h2>
+                <p class="text-lg text-gray-600 mb-6">Mekanisme logistik sehari-hari dari perencanaan hingga dieksekusi oleh Dapur SPPG.</p>
+                
+                <ol class="relative border-l-2 border-primary ml-3 space-y-6">                  
+                    <li class="pl-6">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-primary rounded-full -left-4 ring-4 ring-white text-white font-bold">1</span>
+                        <h3 class="font-bold text-lg text-gray-800">Demand Planning (Perencanaan)</h3>
+                        <p class="text-sm text-gray-600">Yayasan menghitung jumlah siswa/penerima harian dari data SPPG Pekanbaru & luar kota, lalu menyusun kebutuhan kalori menjadi <i>Bill of Materials (BOM)</i> bahan baku mingguan.</p>
+                    </li>
+                    <li class="pl-6">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-secondary rounded-full -left-4 ring-4 ring-white text-white font-bold">2</span>
+                        <h3 class="font-bold text-lg text-gray-800">Sourcing & Procurement (Pembelian)</h3>
+                        <p class="text-sm text-gray-600">Yayasan menerbitkan Purchase Order (PO) ke vendor terdaftar. Keputusan dibuat apakah barang masuk Gudang Yayasan atau dikirim sistem <i>Direct Drop</i>.</p>
+                    </li>
+                    <li class="pl-6">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-warning rounded-full -left-4 ring-4 ring-white text-white font-bold">3</span>
+                        <h3 class="font-bold text-lg text-gray-800">Inbound Logistik & Warehousing</h3>
+                        <p class="text-sm text-gray-600">Penerimaan barang di Pool Pekanbaru. Dilakukan Quality Control (QC), pencatatan sistem IT, dan penempatan berdasarkan FIFO (First In First Out).</p>
+                    </li>
+                    <li class="pl-6">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-accent rounded-full -left-4 ring-4 ring-white text-white font-bold">4</span>
+                        <h3 class="font-bold text-lg text-gray-800">Outbound & Distribusi Last-Mile</h3>
+                        <p class="text-sm text-gray-600">Pengepakan bahan baku dari Gudang berdasarkan pesanan tiap SPPG. Pengiriman menggunakan armada berpendingin (jika perlu) ke masing-masing lokasi Dapur.</p>
+                    </li>
+                    <li class="pl-6">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-highlight rounded-full -left-4 ring-4 ring-white text-white font-bold">5</span>
+                        <h3 class="font-bold text-lg text-gray-800">Penerimaan di Dapur / SPPG</h3>
+                        <p class="text-sm text-gray-600">Titik akhir SCM. SPPG menerima bahan, melakukan QC akhir, menimbang ulang kesesuaian faktur, dan konfirmasi penerimaan via sistem digital Yayasan untuk memicu proses pembayaran (Finansial Flow).</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="rekomendasi" class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl shadow-inner p-8 border border-blue-200">
+            <h2 class="text-3xl font-bold text-primary mb-6 text-center">Rekomendasi Terbaik SCM Yayasan MBG</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-highlight">
+                    <h4 class="font-bold text-lg mb-2">&#128187; Sistem ERP / SCM Digital Terpusat</h4>
+                    <p class="text-sm text-gray-600">Gunakan software berbasis cloud. SPPG harus bisa *request* bahan dan lapor stok harian via aplikasi HP. Ini memastikan Aliran Informasi lebih cepat dari Aliran Produk, mencegah kehabisan bahan atau busuk.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-accent">
+                    <h4 class="font-bold text-lg mb-2">&#129309; Supplier Relationship Management (SRM)</h4>
+                    <p class="text-sm text-gray-600">Bina petani dan peternak lokal Riau. Buat kontrak jangka panjang untuk kestabilan harga. Untuk *Direct Drop*, berikan penalti ketat jika vendor mengirim barang busuk ke SPPG, karena Yayasan tidak bisa mengontrol fisik secara langsung.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-warning">
+                    <h4 class="font-bold text-lg mb-2">&#128221; Standard Operating Procedure (SOP) QC SPPG</h4>
+                    <p class="text-sm text-gray-600">Karena Yayasan akan banyak melakukan *Direct Drop* bahan segar, petugas di SPPG (Dapur) harus dilatih menjadi agen QC (Quality Control). Mereka adalah gerbang terakhir yang berhak menolak bahan tak layak dari Pemasok.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-gray-400">&copy; 2026 Arsitektur SCM Yayasan Makan Bergizi Gratis (MBG) Riau. Data disimulasikan untuk perancangan strategis.</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(text, maxLineLength = 16) {
+            const words = text.split(' ');
+            let lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLineLength) {
+                    if (currentLine.trim() !== '') {
+                        lines.push(currentLine.trim());
+                    }
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine.trim() !== '') {
+                lines.push(currentLine.trim());
+            }
+            return lines.length > 1 ? lines : lines[0];
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const ctxFlow = document.getElementById('flowChart').getContext('2d');
+        const rawFlowLabels = ['Volume Aliran Produk (Tonase/Hari)', 'Kecepatan Aliran Informasi (Update per Jam)', 'Likuiditas Aliran Finansial (Siklus Pembayaran)', 'Kapasitas Gudang Penyimpanan', 'Kesiapan Penerimaan SPPG'];
+        const flowLabels = rawFlowLabels.map(label => wrapLabel(label, 16));
+        
+        new Chart(ctxFlow, {
+            type: 'polarArea',
+            data: {
+                labels: flowLabels,
+                datasets: [{
+                    label: 'Skor Kesiapan SCM',
+                    data: [85, 60, 90, 75, 80],
+                    backgroundColor: [
+                        'rgba(30, 58, 138, 0.7)', 
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(249, 115, 22, 0.7)', 
+                        'rgba(251, 191, 36, 0.7)', 
+                        'rgba(16, 185, 129, 0.7)'  
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { min: 0, max: 100, ticks: { display: false } } },
+                plugins: {
+                    legend: { position: 'right' },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxRadar = document.getElementById('strategyRadarChart').getContext('2d');
+        const rawRadarLabels = ['Kontrol Kualitas Logistik (QC)', 'Efisiensi Biaya Distribusi', 'Kecepatan Kesegaran Barang', 'Kemudahan Manajemen Stok', 'Skalabilitas ke Luar Kota'];
+        const radarLabels = rawRadarLabels.map(label => wrapLabel(label, 16));
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: radarLabels,
+                datasets: [
+                    {
+                        label: 'Gudang Terpusat 100%',
+                        data: [9, 5, 4, 9, 5],
+                        backgroundColor: 'rgba(30, 58, 138, 0.2)',
+                        borderColor: 'rgba(30, 58, 138, 1)',
+                        pointBackgroundColor: 'rgba(30, 58, 138, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Hybrid (Gudang + Direct Drop)',
+                        data: [8, 8, 9, 7, 9],
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        pointBackgroundColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        min: 0, max: 10,
+                        angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' },
+                        pointLabels: { color: '#e5e7eb', font: { size: 11 } },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#ffffff' }, position: 'bottom' },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxTonnage = document.getElementById('tonnageChart').getContext('2d');
+        const rawTonnageLabels = ['Pekanbaru (Pusat Kota)', 'Pekanbaru (Pinggiran)', 'Luar Kota (Kab. Kampar)', 'Luar Kota (Kab. Siak)'];
+        const tonnageLabels = rawTonnageLabels.map(label => wrapLabel(label, 16));
+
+        new Chart(ctxTonnage, {
+            type: 'bar',
+            data: {
+                labels: tonnageLabels,
+                datasets: [
+                    {
+                        label: 'Beras & Kering (Via Gudang)',
+                        data: [120, 80, 150, 90],
+                        backgroundColor: '#1E3A8A', 
+                    },
+                    {
+                        label: 'Protein & Sayur (Direct Drop)',
+                        data: [180, 120, 200, 130],
+                        backgroundColor: '#10B981', 
+                    },
+                    {
+                        label: 'Susu & Suplemen (Via Gudang)',
+                        data: [40, 30, 50, 35],
+                        backgroundColor: '#F97316', 
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true },
+                    y: { 
+                        stacked: true,
+                        title: { display: true, text: 'Estimasi Tonase (Ton/Bulan)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+    </script>
+    
+    <!--
+      Meta-Plan & Confirmation Block
+      ================================
+      Color Palette: Brilliant Blues & Emerald/Orange Accents (Primary #1E3A8A, Secondary #3B82F6, Highlight #10B981, Accent #F97316).
+      
+      Narrative Structure:
+      1. Pengantar: Konteks MBG di Riau dan pentingnya efisiensi logistik.
+      2. 3 Segmen SCM: Penjelasan Hulu (Vendor), Internal (Yayasan), Hilir (Dapur/SPPG) menggunakan Layout Flexbox Tailwind (Pengganti Flowchart SVG/Mermaid).
+      3. 3 Aliran SCM: Visualisasi Polar Area Chart untuk menunjukkan keseimbangan Fisik, Info, Finansial. (Goal: Relationships. Chosen: Polar Area Chart. Reason: Menunjukkan kapasitas proporsional aliran. Library: Chart.js Canvas. NO SVG).
+      4. Strategi Distribusi: Analisis terpenting mengenai perbandingan penggunaan Gudang Terpusat vs Direct Drop. (Goal: Compare. Chosen: Radar Chart. Reason: Membandingkan multivariabel metrik SCM. Library: Chart.js Canvas. NO SVG).
+      5. Operasional: Step-by-step proses dan perbandingan tonase lewat Stacked Bar Chart. (Goal: Compare/Breakdown. Chosen: Stacked Bar. Reason: Menunjukkan porsi jenis barang yang masuk gudang vs direct drop per wilayah. Library: Chart.js Canvas. NO SVG).
+      6. Rekomendasi: Strategi final manajemen untuk Yayasan.
+      
+      EXPLICIT CONFIRMATION:
+      - NO SVG was used anywhere in this HTML output (using HTML entities/unicode for icons).
+      - NO Mermaid JS was used anywhere in this HTML output (diagrams built with Tailwind structure).
+      - All charts use HTML5 Canvas via Chart.js.
+      - 16-character label wrapping logic and tooltip configuration are implemented.
+    -->
+</body>
+</html>
